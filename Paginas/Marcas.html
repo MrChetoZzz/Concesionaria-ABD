@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vista de Marcas</title>
+    <link rel="stylesheet" href="../Css/Global.css"> 
+    <link rel="stylesheet" href="../Css/Marcas.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="../Css/Responsive.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+</head>
+<body class="animate__animated animate__fadeInUp">
+    <!-- Encabezado de la página (con estilos de Global.css) -->
+    <div id="Encabezado" class="animate__animated animate__fadeInDown">
+        <img src="../Imagenes/Iconos/arrow-return-left.svg" id="return" alt="Regresar" onclick="window.location.href='Inicio.php'">
+        <h1 id="Titulo-Pag" class="animate__animated animate__fadeInUp animate__delay-1s">Catálogo de Vehículos por Marca</h1>
+        <div class="header-spacer"></div>
+    </div>
+<!-- CONTENEDOR PRINCIPAL DEL LAYOUT (Usaremos Grid) -->
+    <div class="container page-grid">
+        
+        <!-- BARRA DE NAVEGACIÓN LATERAL (ASIDE) -->
+        <aside class="lateral-container animate__animated animate__fadeInLeft">
+            <h3>Menú de Marcas</h3>
+            <a href="#NissanTitulo" class="aside-link">Nissan</a>
+            <a href="#ToyotaTitulo" class="aside-link">Toyota</a>
+            <a href="#DodgeTitulo" class="aside-link">Dodge</a>
+            <a href="#HondaTitulo" class="aside-link">Honda</a>
+            <a href="#FordTitulo" class="aside-link">Ford</a>
+        </aside>
+        
+        <!-- CONTENIDO PRINCIPAL (MAIN) -->
+        <main class="content-area animate__animated animate__fadeInUp">
+            
+            <h1 id="NissanTitulo" class="marca-titulo">Automóviles de Nissan</h1> 
+            <section id="Contenedor-Nissan" class="marca-section cards-container">
+                 <!-- Tarjetas inyectadas por JS -->
+            </section>
+
+            <h1 id="ToyotaTitulo" class="marca-titulo">Automóviles de Toyota</h1>
+            <section id="Contenedor-Toyota" class="marca-section cards-container">
+                 <!-- Tarjetas inyectadas por JS -->
+            </section>
+
+            <h1 id="DodgeTitulo" class="marca-titulo">Automóviles de Dodge</h1>
+            <section id="Contenedor-Dodge" class="marca-section cards-container">
+                 <!-- Tarjetas inyectadas por JS -->
+            </section>
+
+            <h1 id="HondaTitulo" class="marca-titulo">Automóviles de Honda</h1>
+            <section id="Contenedor-Honda" class="marca-section cards-container">
+                 <!-- Tarjetas inyectadas por JS -->
+            </section>
+
+            <h1 id="FordTitulo" class="marca-titulo">Automóviles de Ford</h1>
+            <section id="Contenedor-Ford" class="marca-section cards-container">
+                 <!-- Tarjetas inyectadas por JS -->
+            </section>
+
+        </main>
+    </div>
+    <div id="toast-container"></div>
+<div id="custom-confirm-overlay">
+    <div id="custom-confirm-box">
+        <p id="confirm-message" style="margin-bottom: 20px; font-size: 1.1rem;"></p>
+        <div id="confirm-buttons">
+            <button id="confirm-yes" class="btn btn-primary" data-confirm-response="true">Sí, Confirmar</button>
+            <button id="confirm-no" class="btn btn-cancel" data-confirm-response="false">Cancelar</button>
+        </div>
+    </div>
+</div>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="../Js/Marcas.js"></script>
+<script src="../Js/Global.js"></script>
+</html>

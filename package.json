@@ -1,0 +1,28 @@
+{
+  "name": "concesionaria-web",
+  "version": "1.0.0",
+  "description": "Proyecto de concesionaria",
+  "main": "Inicio.html",
+  "scripts": {
+    "test": "dev",
+    "start": "npm run lite",
+    "lite": "lite-server"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Manuel492-6/Concesionaria-web.git"
+  },
+  "author": "Victor Martinez",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Manuel492-6/Concesionaria-web/issues"
+  },
+  "homepage": "https://github.com/Manuel492-6/Concesionaria-web#readme",
+  "dependencies": {
+    "bootstrap": "^5.3.8",
+    "eslint": "^9.39.1",
+    "jquery": "^3.7.1",
+    "lite-server": "^2.6.1",
+    "popper": "^1.0.1"
+  }
+}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Ventas</title> 	
+    <!-- ENLACE GLOBAL -->
+    <link rel="stylesheet" href="../Css/Global.css">
+    <link rel="stylesheet" href="../Css/GestionDeVentas.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+</head>
+<body>
+    <div id="Encabezado" class="animate__animated animate__fadeInDown">
+        <img src="../Imagenes/Iconos/arrow-return-left.svg" id="return" alt="Regresar" onclick="history.back()">
+        <h1 id="Titulo-Pag" class="animate__animated animate__fadeInUp animate__delay-1s">Gestión de Ventas</h1>
+        <div class="header-spacer"></div>
+    </div>
+
+    <main class="container">
+        <section id="Registro-Venta-Section" class="card-section">
+            <h2>Registrar Nueva Venta</h2>
+            <form action="" id="Registrar-Nueva-Venta">
+                
+                <div class="form-group">
+                    <label for="Marcas">Vehículo (Marca)</label>
+                    <select name="Marca" id="Marcas"></select>
+                </div>
+
+                <div class="form-group">
+                    <label for="Modelo">Vehículo (Modelo)</label>
+                    <select name="Modelo" id="Modelo"></select>
+                </div>
+
+                <div class="form-group">
+                    <label for="Cliente">Cliente</label>
+                    <select name="Cliente" id="Cliente"></select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="Fecha">Fecha</label>
+                    <input type="date" name="Fecha" id="Fecha">
+                </div>
+
+                <div class="form-group">
+                    <label for="PrecioFinal">Precio Final</label>
+                    <input type="number" name="PrecioFinal" id="PrecioFinal" disabled placeholder="$0.00">
+                </div>
+
+                <div class="form-group" style="grid-column: span 1;"> 
+                    <label for="MetodoPago">Método De Pago</label>
+                    <select name="MetodoPago" id="MetodoPago"></select>
+                    <div id="Contenedor-MetodoPago"></div> 
+                </div>
+
+                <div id="Contenedor-Botones" class="form-group-btn" style="grid-column: 1 / -1;">
+                    <input type="button" class="btn btn-cancel" value="Cancelar" onclick="cancelarRegistro()">
+                    <input type="button" class="btn btn-primary" onclick="RegistrarVenta()" value="Registrar Venta">
+                    <!-- CAMBIO: Se agrega la llamada a la función JS -->
+                   
+                </div>
+            </form>
+        </section>
+        
+        <section id="Historial-Ventas-Section" class="card-section">
+            <h2>Historial de Ventas</h2>
+            <div id="Contenedor-Historial">
+                <div class="filtro-group" id="comprobante-controls"> 
+                    <label for="Filtrar">Filtrar por:</label>
+                    <select name="Filtrar" id="Filtrar" >
+                        <option value="Folio-Ascendente">Folio ▲</option>
+                        <option value="Folio-Descendente">Folio ▼</option>
+                        <option value="Nombre-Ascendente">Nombre de Cliente ▲</option>
+                        <option value="Nombre-Descendente">Nombre de Cliente ▼</option>
+                        <option value="Marca-Ascendente">Marca ▲</option>
+                        <option value="Marca-Descendente">Marca ▼</option>
+                        <option value="Modelo-Ascendente">Modelo ▲</option>
+                        <option value="Modelo-Descendente">Modelo ▼</option>
+                        <option value="Precio-Ascendente">Precio ▲</option>
+                        <option value="Precio-Descendente">Precio ▼</option>
+                        <option value="Fecha-Ascendente">Fecha ▲</option>
+                        <option value="Fecha-Descendente">Fecha ▼</option>
+                    </select>
+                     <button type="button" class="btn btn-accent" id="Comprobante-btn" >Generar Comprobante</button>
+                     <div id="btn-container"></div> 
+                </div>
+                
+               <div class="table-responsive" id="table-container">
+                    
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+   <!-- ESTRUCTURA DEL MODAL DE COMPROBANTE -->
+    <div id="comprobante-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Comprobante de Venta</h3>
+                <button type="button" class="modal-close" onclick="closeComprobanteModal()">&times;</button>
+            </div>
+            
+            <!-- CONTENIDO DEL COMPROBANTE ÚNICO -->
+            <div id="comprobante-body" class="comprobante-scroller">
+                <!-- El comprobante seleccionado se inyectará aquí -->
+                <p style="text-align: center;">Seleccione una venta para generar el comprobante.</p>
+            </div>
+            
+            <div style="text-align: right; margin-top: 20px;">
+                 <!-- NUEVA ESTRUCTURA DE NAVEGACIÓN -->
+            <div id="comprobante-nav" class="comprobante-nav-container">
+                <!-- Botones numerados 1, 2, 3... se inyectarán aquí -->
+            </div>
+                <!-- El botón de imprimir ahora imprimirá solo el contenido del comprobante-body -->
+                <button class="btn btn-primary" onclick="window.print()">Imprimir Comprobante</button>
+            </div>
+        </div>
+    </div>
+<div id="toast-container"></div>
+<div id="custom-confirm-overlay">
+    <div id="custom-confirm-box">
+        <p id="confirm-message" style="margin-bottom: 20px; font-size: 1.1rem;"></p>
+        <div id="confirm-buttons">
+            <button id="confirm-yes" class="btn btn-primary" data-confirm-response="true">Sí, Confirmar</button>
+            <button id="confirm-no" class="btn btn-cancel" data-confirm-response="false">Cancelar</button>
+        </div>
+    </div>
+</div>
+    <script src="../Js/GestionDeVentas.js"></script>
+    <script src="../Js/Global.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+Si no carga el php, en la pagina web solo ejectua --> ctrl + shift + r

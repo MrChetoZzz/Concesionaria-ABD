@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- NUEVO ENLACE GLOBAL -->
+    <link rel="stylesheet" href="../Css/Global.css"> 
+    <link rel="stylesheet" href="../Css/Mecanica.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <title>Gestión de Mecánica</title>
+</head>
+<body>
+    <!-- Encabezado toma estilos de Global.css -->
+    <div id="Encabezado" class="animate__animated animate__fadeInDown">
+        <img src="../Imagenes/Iconos/arrow-return-left.svg" id="return" alt="Regresar" onclick="history.back()">
+        <h1 id="Titulo-Pag" class="animate__animated animate__fadeInUp animate__delay-1s">Taller Mecánico</h1>
+        <div class="header-spacer"></div>
+    </div>
+
+    <main class="container">
+        <section id="Registro-Reparacion-Section" class="card-section">
+            <h2>Registrar Nueva Reparación</h2>
+            <form action="" id="Forma-Registrar-Nueva-Reparacion">
+                
+                <div class="form-group-mecanica"> 
+                    <label for="Cliente">Cliente</label>
+                    <select name="Cliente" id="Cliente"></select>
+                </div>
+                
+                <div class="form-group-mecanica vehiculo-group">
+                    <label>Vehículo (Marca y Modelo)</label>
+                    <div class="vehiculo-selects">
+                        <select name="Marca" id="Marca"></select>
+                        <select name="Modelo" id="Modelo"></select>
+                    </div>
+                </div>
+
+                <div class="form-group-mecanica">
+                    <label for="Fecha-Entrada">Fecha de entrada</label>
+                    <input type="date" id="Fecha-Entrada">
+                </div>
+                
+                <div class="form-group-mecanica">
+                    <label for="Fecha-Salida">Fecha de salida (Estimada)</label>
+                    <input type="date" id="Fecha-Salida">
+                </div>
+
+                <div class="form-group-mecanica"> 
+                    <label for="Problema">Problema reportado</label>
+                    <input type="text" id="Problema" placeholder="Describa el problema">
+                </div>
+                
+                <div class="form-group-mecanica">
+                    <label for="Diagnostico-Mecanico">Diagnóstico inicial</label>
+                    <input type="text" id="Diagnostico-Mecanico" placeholder="Diagnóstico del mecánico...">
+                </div>
+
+                <div class="button-group-full">
+                    <!-- Botones toman estilos de Global.css -->
+                    <input type="button" class="btn btn-cancel" onclick="cancelarFormulario()" value="Cancelar">
+                    <input type="button" class="btn btn-primary" onclick="RegistrarReparacion()" value="Registrar Reparación">
+                </div>
+            </form>
+        </section>
+        
+        <!-- Tablas usan estilos globales -->
+        <section id="Vehiculos-Reparacion" class="card-section">
+            <h2>Vehículos en Reparación</h2>
+            <div class="table-responsive">
+                <table id="Tabla-Vehiculos-Reparacion">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Vehiculo</th>
+                            <th>Cliente</th>
+                            <th>Fecha de Entrada</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="Tabla-Vehiculos-Reparaciones-body">
+                        <!-- Las filas de datos se llenarán con JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="Historial-Reparaciones" class="card-section">
+            <h2>Reparaciones completadas</h2>
+            <div class="table-responsive">
+                <table id="Tabla-Historial-Reparaciones">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Vehiculo</th>
+                            <th>Cliente</th>
+                            <th>Fecha de entrada</th>
+                            <th>Problema</th>
+                        </tr>
+                    </thead>
+                    <tbody id="Tabla-Historial-Reparaciones-body">
+                        <!-- Las filas de datos se llenarán con JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+    </main>
+<div id="toast-container"></div>
+<div id="custom-confirm-overlay">
+    <div id="custom-confirm-box">
+        <p id="confirm-message" style="margin-bottom: 20px; font-size: 1.1rem;"></p>
+        <div id="confirm-buttons">
+            <button id="confirm-yes" class="btn btn-primary" data-confirm-response="true">Sí, Confirmar</button>
+            <button id="confirm-no" class="btn btn-cancel" data-confirm-response="false">Cancelar</button>
+        </div>
+    </div>
+</div>
+    <script src="../Js/Mecanica.js"></script>
+    <script src="../Js/Global.js"></script>
+</body>
+</html>

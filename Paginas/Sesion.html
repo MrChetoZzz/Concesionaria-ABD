@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../Css/Global.css">
+    <link rel="stylesheet" href="../Css/Sesion.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <title>Iniciar Sesión</title>
+</head>
+<body>
+    <div id="Encabezado" class="animate__animated animate__fadeInDown">
+    <img src="../Imagenes/Iconos/arrow-return-left.svg" id="return" alt="Regresar" onclick="window.location.href='Inicio.php'">
+    <h1 id="Titulo-Pag" class="animate__animated animate__fadeInUp animate__delay-1s">Verifica tu sesión</h1>
+
+    </div>
+    <div class="login-page-container">
+        <div class="card-section login-card">
+
+            <h1>Iniciar Sesión</h1>
+            <form class="form-grid" action="">
+                <div class="form-group">
+                    <label for="username">        
+                        <img src="../Imagenes/Iconos/user_icon.svg" alt="Icono de usuario" width="24px" style="filter: invert(1);">
+                        Usuario:
+                    </label>
+                    <input type="text" id="username" name="username" placeholder="Usuario">
+                </div>
+                <div class="form-group">
+                    <label for="password">
+                        <img src="../Imagenes/Iconos/password_icon.svg" alt="Icono de contraseña" width="24px" style="filter: invert(1);">
+                        Contraseña:
+                    </label>
+                    <input type="password" id="password" name="password" placeholder="Contraseña">
+                </div>
+                    <input class="btn btn-accent" type="button" value="Confirmar" id="LogInBtn">
+                </form>
+            </div>
+        </div>
+    <div id="toast-container"></div>
+   <script src="../Js/Sesion.js"></script>
+   <script src="../Js/Global.js"></script>
+</body>
+</html>

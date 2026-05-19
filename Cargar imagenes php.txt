@@ -1,0 +1,30 @@
+   while($Vehiculo = $Resultados->fetch_assoc()){
+        //$Vehiculo['Imagen'] = base64_encode($Vehiculo['Imagen']);
+        $Vehiculos[] = $Vehiculo;
+    }
+
+    javascript
+    document.getElementById("imagenVehiculo").src = "data:image/jpeg;base64," + data.Imagen;
+    
+
+    
+    Usando jsonstringlyfy
+
+    headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({})
+
+
+    /*$input = file_get_contents("php://input");
+    $datos = json_decode($input, true);*/
+
+
+
+
+flexboxlabs //Estructura de cajas 
+
+
+
+
+
+setInterval(() => {
+  console.log("Ejecutar cada 1 seg")
+}, 1000);

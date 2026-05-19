@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- NUEVO ENLACE GLOBAL -->
+    <link rel="stylesheet" href="../Css/Global.css">
+    <link rel="stylesheet" href="../Css/GestionDeVehiculos.css">
+       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion de Vehiculos</title>
+</head>
+<body>
+    <!-- Encabezado toma estilos de Global.css -->
+    <div id="Encabezado" class="animate__animated animate__fadeInDown">
+        <img src="../Imagenes/Iconos/arrow-return-left.svg" id="return" alt="return">
+        <h1 id="Titulo-Pag" class="animate__animated animate__fadeInUp animate__delay-1s">Gestión de Vehículos</h1>
+        <div class="header-spacer"></div> 
+    </div>
+    
+    <main class="container">
+
+        <!-- Sección para Buscar Vehículos -->
+        <section id="Buscar-vehiculos" class="card-section">
+            <h2>Buscar Vehículos</h2>
+            <form action="" method="get" id="Form-Buscar-Vehiculos" class="form-grid">
+                <div class="form-group">
+                    <label for="MarcaBV">Marca</label>
+                    <select name="Marca" class="Marca" id="MarcaBV"></select>
+                </div>
+                <div class="form-group">
+                    <label for="ModeloBV">Modelo</label>
+                    <select name="Modelo" id="ModeloBV"></select>
+
+                </div>
+                <div class="form-group">
+                    <label for="AñoBV">Año</label>
+                    <select name="Año" class="Año" id="AñoBV"></select>
+                </div>
+                <div class="form-group">
+                    <input type="button" value="Buscar" class="btn btn-primary" onclick="BuscarVehiculo()">
+                </div>
+            </form>
+            <div class="table-responsive">
+                <!-- Tablas usan estilos globales -->
+                <table id="Tabla-Resultados"></table>
+            </div>
+        </section>
+
+        <!-- Sección para Vehículos Disponibles -->
+        <section id="Vehiculos-Disponibles" class="card-section">
+            <h2>Vehículos Disponibles</h2>
+            <div class="filtro-group">
+            <label for="Filtrar">Filtrar por:</label>
+                    <select name="Filtrar" id="Filtrar" >
+                        
+                        <option value="Marca-Ascendente">Marca ▲</option>
+                        <option value="Marca-Descendente">Marca ▼</option>
+                        <option value="Modelo-Ascendente">Modelo ▲</option>
+                        <option value="Modelo-Descendente">Modelo ▼</option>
+                        <option value="Precio-Ascendente">Precio ▲</option>
+                        <option value="Precio-Descendente">Precio ▼</option>
+                        <option value="Año-Ascendente">Año ▲</option> 
+                        <option value="Año-Descendente">Año ▼</option>
+                    </select>
+            <input type="button" value="Agregar Vehículo" class="btn btn-accent" onclick="AbrirModalAgregarVehiculo()">
+            </div>
+            <div class="table-responsive">
+                <table id="Tabla-Vehiculos-Disponibles">
+                    <thead>
+                        <tr>
+                            <th>Marca</th>
+                            <th>Modelo</th>
+                            <th>Año</th>
+                            <th>Precio</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="Tabla-Vehiculos-Disponibles-body">
+                        <!-- Las filas se agregarán con JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Sección para Agregar Nuevo Vehículo -->
+        
+        <section id="Agregar-Nuevo-Vehiculo" class="card-section modal-overlay animate__animated">
+        <div class="modal-content">
+            <div class="modal-header">
+            <h2>Agregar Nuevo Vehículo</h2> <button type="button" class="modal-close" onclick="closeAgregarNuevoVehiculoModal()">&times;</button>
+            </div>
+            
+            <form action="" method="post" id="Form-Agregar-Nuevo-Vehiculo" class="form-grid">
+                <div class="form-group">
+                    <label for="MarcaANV">Marca</label> 
+                    <select name="Marca" class="Marca" id="MarcaANV"></select>
+                </div>
+                <div class="form-group">
+                    <label for="ModeloANV">Modelo</label>
+                    <input type="text" name="Modelo" class="Modelo" id="ModeloANV">
+                </div>
+                <div class="form-group">
+                    <label for="AñoANV">Año</label>
+                    <select name="Año" class="Año" id="AñoANV"></select>
+                </div>  
+                <div class="form-group">
+                    <label for="PrecioANV">Precio</label>
+                    <input type="text" class="Precio" id="PrecioANV" placeholder="$0.00">
+                </div>
+                <div class="form-group">
+                    <label for="EstadoANV">Estado</label>
+                    <select name="Estado" class="Estado" id="EstadoANV">
+                        <option value="Nuevo">Nuevo</option>
+                        <option value="Usado">Usado</option>
+                    </select>
+                </div>
+                <div class="form-group form-group-full">
+                    <label for="ImagenANV">Imagen del Vehículo</label>
+                    <input type="file" id="ImagenANV" accept="image/*">
+                    <img src="https://placehold.co/300x200/eee/ccc?text=Vista+Previa" alt="Vista previa de la imagen" id="PrevistaImagenANV">
+                </div>
+                <div class="form-group">
+                    <!-- Botón usa clase de Global.css -->
+                    <input type="button" value="Agregar Vehículo" class="btn btn-accent" onclick="AgregarVehiculo()">
+                </div>
+             
+            </form>
+        </div>
+        </section>
+      
+    </main>
+ <div id="toast-container"></div>
+<div id="custom-confirm-overlay">
+    <div id="custom-confirm-box">
+        <p id="confirm-message" style="margin-bottom: 20px; font-size: 1.1rem;"></p>
+        <div id="confirm-buttons">
+            <button id="confirm-yes" class="btn btn-primary" data-confirm-response="true">Sí, Confirmar</button>
+            <button id="confirm-no" class="btn btn-cancel" data-confirm-response="false">Cancelar</button>
+        </div>
+    </div>
+</div>
+
+    <script src="../Js/GestionDeVehiculos.js"></script>
+    <script src="../Js/Global.js"></script>
+</body>
+</html>

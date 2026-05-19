@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- NUEVO ENLACE GLOBAL -->
+    <link rel="stylesheet" href="../Css/Global.css">
+    <link rel="stylesheet" href="../Css/Clientes.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <title>Clientes</title>
+</head>
+<body>
+    <!-- Encabezado toma estilos de Global.css -->
+    <div id="Encabezado" class="animate__animated animate__fadeInDown">
+        <img src="../Imagenes/Iconos/arrow-return-left.svg" id="return" alt="Regresar">
+        <h1 id="Titulo-Pag" class="animate__animated animate__fadeInUp animate__delay-1s">Gestión de Clientes</h1>
+        <div class="header-spacer"></div>
+    </div>
+
+    <main class="container">
+        <!-- Section toma estilos de Global.css -->
+        <section id="Gestion-Clientes" class="card-section">
+            <h2 id="form-title">Registrar Nuevo Cliente</h2>
+            <form action="" id="Forma-Clientes" class="form-grid">
+
+                <div class="form-group">
+                    <label for="Nombre">Nombre</label>
+                    <input type="text" id="Nombre" name="Nombre">
+                </div>
+                
+                <div class="form-group">
+                    <label for="Apellido-Paterno">Apellido Paterno</label>
+                    <input type="text" id="Apellido-Paterno" name="Apellido-Paterno">
+                </div>
+
+                <div class="form-group">
+                    <label for="Apellido-Materno">Apellido Materno</label>
+                    <input type="text" id="Apellido-Materno" name="Apellido-Materno">
+                </div>
+
+                <div class="form-group">
+                    <label for="Telefono">Teléfono</label>
+                    <!-- Input text toma estilos de Global.css -->
+                    <input type="text" id="Telefono" name="Telefono" placeholder="Ej. 867-123-4567" maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                </div>
+                
+                <div class="form-group">
+                    <label for="Curp">CURP</label>
+                    <input type="text" id="Curp" name="Curp">
+                </div>
+                
+                <div class="form-group form-group-full">
+                    <hr class="form-divider">
+                </div>
+
+                <div class="form-group">
+                    <label for="Colonia">Colonia</label>
+                    <input type="text" id="Colonia" name="Colonia">
+                </div>
+
+                <div class="form-group">
+                    <label for="Calle">Calle</label>
+                    <input type="text" id="Calle" name="Calle">
+                </div>
+
+                <div class="form-group">
+                    <label for="Num-Ext">Número Exterior</label>
+                    <input type="number" id="Num-Ext" name="Num-Ext"   oninput="if(this.value.length > 3) this.value = this.value.slice(0,3)">
+                </div>
+
+                <div class="form-group form-group-full" id="btn-container">
+                     <!-- Botón toma estilos de Global.css (.btn-accent) -->
+                    <input id="btnRegistrar" type="button" value="Agregar Cliente" class="btn btn-accent" onclick="AgregarCliente()">
+                </div>
+
+            </form>
+        </section>
+         <section id="Clientes" class="card-section">
+            <h2>Clientes registrados</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre completo</th>
+                            <th>Telefono</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="Tabla-Clientes">
+                        <!-- Las filas de datos se llenarán con JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <div id="toast-container"></div>
+<div id="custom-confirm-overlay">
+    <div id="custom-confirm-box">
+        <p id="confirm-message" style="margin-bottom: 20px; font-size: 1.1rem;"></p>
+        <div id="confirm-buttons">
+            <button id="confirm-yes" class="btn btn-primary" data-confirm-response="true">Sí, Confirmar</button>
+            <button id="confirm-no" class="btn btn-cancel" data-confirm-response="false">Cancelar</button>
+        </div>
+    </div>
+</div>
+    <script src="../Js/Clientes.js"></script>
+    <script src="../Js/Global.js"></script>
+</body>
+</html>
